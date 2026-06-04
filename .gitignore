@@ -1,0 +1,14 @@
+# credentials — never commit these
+.env
+credentials.json
+token.json
+
+# output files
+*.xlsx
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

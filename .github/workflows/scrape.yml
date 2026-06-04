@@ -1,0 +1,30 @@
+name: SPY Options Scraper
+
+on:
+  schedule:
+    - cron: '55 19 * * 1-5'  # 3:55 PM EDT (UTC-4), summer
+    - cron: '55 20 * * 1-5'  # 3:55 PM EST (UTC-5), winter
+  workflow_dispatch:          # allows manual trigger from GitHub UI
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run scraper
+        run: python scrape_yf.py
+        env:
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
+          RECIPIENTS: ${{ secrets.RECIPIENTS }}
