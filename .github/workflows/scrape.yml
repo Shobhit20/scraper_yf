@@ -28,3 +28,4 @@ jobs:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
           RECIPIENTS: ${{ secrets.RECIPIENTS }}
+          TRIGGER_EVENT: ${{ github.event_name }}
