@@ -2,9 +2,8 @@ name: SPY Options Scraper
 
 on:
   schedule:
-    - cron: '55 19 * * 1-5'  # 3:55 PM EDT (UTC-4), summer
-    - cron: '55 20 * * 1-5'  # 3:55 PM EST (UTC-5), winter
-  workflow_dispatch:          # allows manual trigger from GitHub UI
+    - cron: '55 19 * * 1-5'  # 3:55 PM EDT (UTC-4), runs at 2:55 PM EST in winter — acceptable
+  workflow_dispatch:          # manual trigger, always runs immediately
 
 jobs:
   scrape:
@@ -28,4 +27,3 @@ jobs:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
           RECIPIENTS: ${{ secrets.RECIPIENTS }}
-          TRIGGER_EVENT: ${{ github.event_name }}

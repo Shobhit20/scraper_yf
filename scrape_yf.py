@@ -1,5 +1,4 @@
 import os
-import sys
 import smtplib
 import time
 import requests
@@ -59,14 +58,6 @@ def parse_table(table):
 
 
 def run():
-    # On GitHub Actions: two cron triggers fire (one for EDT, one for EST).
-    # Only proceed if the current ET time is actually within the 3:55 PM window.
-    if os.getenv("GITHUB_ACTIONS") and os.getenv("TRIGGER_EVENT") != "workflow_dispatch":
-        now_et = datetime.now(ET)
-        if not (dtime(15, 50) <= now_et.time() <= dtime(16, 5)):
-            print(f"Outside 3:55 PM ET window (current: {now_et.strftime('%H:%M %Z')}), skipping.")
-            sys.exit(0)
-
     timestamp = get_expiry_timestamp()
     expiry_date = datetime.fromtimestamp(timestamp, tz=timezone.utc).strftime("%Y-%m-%d")
     print(f"Fetching SPY options for expiry {expiry_date} (timestamp={timestamp})")
