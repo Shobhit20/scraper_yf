@@ -61,7 +61,7 @@ def parse_table(table):
 def run():
     # On GitHub Actions: two cron triggers fire (one for EDT, one for EST).
     # Only proceed if the current ET time is actually within the 3:55 PM window.
-    if os.getenv("GITHUB_ACTIONS"):
+    if os.getenv("GITHUB_ACTIONS") and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch":
         now_et = datetime.now(ET)
         if not (dtime(15, 50) <= now_et.time() <= dtime(16, 5)):
             print(f"Outside 3:55 PM ET window (current: {now_et.strftime('%H:%M %Z')}), skipping.")
